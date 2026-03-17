@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mmara Hunu — Galamsey Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --gold: #D4920A;
+  --green-dark: #0C1F0E;
+  --green-mid: #166534;
+  --wa-header: #075E54;
+  --wa-header-light: #128C7E;
+  --wa-bg: #ECE5DD;
+  --wa-sent: #DCF8C6;
+  --wa-received: #FFFFFF;
+  --ink: #0E150B;
+  --paper: #F5F1E8;
+  --mist: rgba(245,241,232,0.06);
+  --red: #991B1B;
+  --brown: #92400E;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Epilogue', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── KENTE BAR ── */
+.kente {
+  height: 5px;
+  background: repeating-linear-gradient(90deg,
+    var(--gold) 0 30px, var(--red) 30px 60px,
+    var(--green-mid) 60px 90px, #1a1a2e 90px 120px);
+  flex-shrink: 0;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--mist);
+  background: rgba(14,21,11,0.95);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 900;
+}
+.logo span { color: var(--gold); }
+
+.topic-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(146,64,14,0.2);
+  border: 1px solid rgba(146,64,14,0.4);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 11px;
+  color: #FCD34D;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+
+/* ── MAIN LAYOUT ── */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 57px);
+}
+
+/* ── LEFT PANEL ── */
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--mist);
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+}
+
+.left-header {
+  padding: 24px 32px 20px;
+  border-bottom: 1px solid var(--mist);
+  flex-shrink: 0;
+}
+
+.left-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.left-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.left-desc {
+  font-size: 13px;
+  color: rgba(245,241,232,0.5);
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+/* ── SUGGESTED QUESTIONS ── */
+.questions-section {
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--mist);
+  flex-shrink: 0;
+}
+
+.qs-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,241,232,0.3);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.questions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.q-pill {
+  background: rgba(245,241,232,0.04);
+  border: 1px solid rgba(245,241,232,0.08);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: rgba(245,241,232,0.7);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  font-family: 'Epilogue', sans-serif;
+  line-height: 1.4;
+}
+.q-pill:hover {
+  border-color: rgba(212,146,10,0.3);
+  background: rgba(212,146,10,0.06);
+  color: var(--paper);
+}
+
+/* ── SOURCES ── */
+.sources-section {
+  padding: 20px 32px;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245,241,232,0.1) transparent;
+}
+
+.sources-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,241,232,0.3);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.source-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(245,241,232,0.03);
+  border: 1px solid rgba(245,241,232,0.06);
+  border-radius: 8px;
+  font-size: 11px;
+  color: rgba(245,241,232,0.5);
+  line-height: 1.5;
+}
+
+.source-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.source-name { font-weight: 600; color: rgba(245,241,232,0.8); display: block; margin-bottom: 2px; }
+
+/* ── API KEY ── */
+.api-bar {
+  padding: 12px 32px;
+  border-top: 1px solid var(--mist);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  background: rgba(0,0,0,0.2);
+}
+
+.api-label { font-size: 11px; color: rgba(245,241,232,0.4); white-space: nowrap; }
+
+.api-input {
+  flex: 1;
+  background: rgba(245,241,232,0.05);
+  border: 1px solid rgba(245,241,232,0.1);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--paper);
+  font-family: 'Epilogue', sans-serif;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.api-input:focus { border-color: rgba(212,146,10,0.4); }
+.api-input::placeholder { color: rgba(245,241,232,0.2); font-size: 11px; }
+
+.api-btn {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Epilogue', sans-serif;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.api-btn:hover { background: #e8a010; }
+
+.api-ok { font-size: 11px; color: #4ade80; white-space: nowrap; display: none; }
+.api-ok.show { display: block; }
+
+/* ── WHATSAPP PANEL ── */
+.wa-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--wa-bg);
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+}
+
+.wa-header {
+  background: var(--wa-header);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.wa-back { color: rgba(255,255,255,0.8); font-size: 18px; cursor: pointer; }
+
+.wa-avatar {
+  width: 36px; height: 36px;
+  background: var(--wa-header-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.wa-info { flex: 1; }
+.wa-name { font-size: 14px; font-weight: 600; color: white; }
+.wa-sub { font-size: 11px; color: rgba(255,255,255,0.65); }
+
+.wa-icons { display: flex; gap: 16px; color: rgba(255,255,255,0.8); font-size: 16px; }
+
+/* ── WA CHAT ── */
+.wa-chat {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 12px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c8b89a' fill-opacity='0.12'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,0.15) transparent;
+}
+
+.wa-date {
+  text-align: center;
+  margin: 8px 0 4px;
+}
+.wa-date span {
+  background: rgba(255,255,255,0.75);
+  color: #555;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* WA BUBBLES */
+.wa-row {
+  display: flex;
+  margin: 2px 0;
+  animation: bubbleIn 0.25s ease both;
+}
+.wa-row.sent { justify-content: flex-end; }
+.wa-row.received { justify-content: flex-start; }
+
+@keyframes bubbleIn {
+  from { opacity:0; transform: scale(0.95) translateY(4px); }
+  to { opacity:1; transform: scale(1) translateY(0); }
+}
+
+.wa-bubble {
+  max-width: 80%;
+  padding: 7px 10px 4px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  position: relative;
+}
+
+.wa-row.sent .wa-bubble {
+  background: var(--wa-sent);
+  color: #111;
+  border-top-right-radius: 2px;
+}
+
+.wa-row.received .wa-bubble {
+  background: var(--wa-received);
+  color: #111;
+  border-top-left-radius: 2px;
+}
+
+.wa-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+}
+.wa-time { font-size: 10px; color: rgba(0,0,0,0.35); }
+.wa-ticks { font-size: 12px; color: #53bdeb; }
+
+.source-chip {
+  display: inline-block;
+  background: rgba(146,64,14,0.1);
+  border: 1px solid rgba(146,64,14,0.25);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 10px;
+  color: #92400E;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* TYPING */
+.wa-typing-row {
+  display: flex;
+  justify-content: flex-start;
+  margin: 2px 0;
+}
+.wa-typing {
+  background: white;
+  border-radius: 8px;
+  border-top-left-radius: 2px;
+  padding: 10px 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.wa-tdot {
+  width: 7px; height: 7px;
+  background: #bbb;
+  border-radius: 50%;
+  animation: waBounce 1.2s ease-in-out infinite;
+}
+.wa-tdot:nth-child(2) { animation-delay: 0.2s; }
+.wa-tdot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes waBounce {
+  0%,60%,100% { transform:translateY(0); opacity:0.4; }
+  30% { transform:translateY(-5px); opacity:1; }
+}
+
+/* WA INPUT */
+.wa-input-row {
+  padding: 8px 10px;
+  background: #F0F0F0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #ddd;
+  flex-shrink: 0;
+}
+
+.wa-input {
+  flex: 1;
+  background: white;
+  border: none;
+  border-radius: 20px;
+  padding: 9px 16px;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 13px;
+  color: #111;
+  outline: none;
+}
+.wa-input::placeholder { color: #999; }
+
+.wa-send {
+  width: 40px; height: 40px;
+  background: var(--wa-header);
+  border: none;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.wa-send:hover { background: var(--wa-header-light); }
+
+/* MOBILE */
+@media (max-width: 800px) {
+  .main { grid-template-columns: 1fr; }
+  .left-panel { display: none; }
+  .topbar { padding: 12px 16px; }
+
+}
+</style>
+</head>
+<body>
+
+<div class="kente"></div>
+
+<div class="topbar">
+  <div class="logo">Mmara <span>Hunu</span></div>
+  <div class="topic-badge">⛏️ Galamsey Topic Demo</div>
+</div>
+
+<div class="main">
+
+  <!-- ── LEFT PANEL ── -->
+  <div class="left-panel">
+    <div class="left-header">
+      <div class="left-eyebrow">Civic Knowledge Assistant</div>
+      <div class="left-title">Ask anything about<br>galamsey in Ghana</div>
+      <div class="left-desc">
+        This demo shows one topic — illegal mining — trained on public sources.
+        The vision is for every major civic issue to get this treatment,
+        translated into Fante and other local languages via community radio.
+      </div>
+    </div>
+
+    <div class="questions-section">
+      <div class="qs-label">Try asking</div>
+      <div class="questions-grid">
+        <button class="q-pill" onclick="ask('How does galamsey affect drinking water in Ghana?')">
+          💧 How does galamsey affect drinking water?
+        </button>
+        <button class="q-pill" onclick="ask('What is the government doing to stop galamsey?')">
+          🏛️ What is the government doing to stop it?
+        </button>
+        <button class="q-pill" onclick="ask('How does galamsey affect cocoa farming and food security?')">
+          🌿 How does it affect cocoa farming?
+        </button>
+        <button class="q-pill" onclick="ask('What are the health effects of galamsey on local communities?')">
+          🏥 What are the health effects on communities?
+        </button>
+        <button class="q-pill" onclick="ask('What are the legal penalties for galamsey in Ghana?')">
+          ⚖️ What are the legal penalties?
+        </button>
+        <button class="q-pill" onclick="ask('What rivers in Ghana have been polluted by galamsey?')">
+          🌊 Which rivers have been polluted?
+        </button>
+        <button class="q-pill" onclick="ask('Who is behind galamsey and who profits from it?')">
+          👤 Who is behind galamsey?
+        </button>
+        <button class="q-pill" onclick="ask('What can local communities do to fight galamsey?')">
+          ✊ What can communities do to fight it?
+        </button>
+      </div>
+    </div>
+
+    <div class="sources-section">
+      <div class="sources-label">Knowledge sources</div>
+      <div class="source-list">
+        <div class="source-item">
+          <span class="source-icon">📰</span>
+          <div><span class="source-name">Al Jazeera (Jan 2025)</span>Ghana faces looming water crisis as gold prices surge and galamsey intensifies</div>
+        </div>
+        <div class="source-item">
+          <span class="source-icon">⚖️</span>
+          <div><span class="source-name">Lexology / Ghana Law (Mar 2025)</span>Environmental Protection Act 2025, Minerals and Mining Act 2006 (Act 703)</div>
+        </div>
+        <div class="source-item">
+          <span class="source-icon">🌍</span>
+          <div><span class="source-name">ISS Africa</span>Galamsey crisis analysis — water pollution, chronic disease, 2030 water import warning</div>
+        </div>
+        <div class="source-item">
+          <span class="source-icon">🔬</span>
+          <div><span class="source-name">Wilson Center</span>Uncontrolled illegal mining — threat to water and food security in Africa</div>
+        </div>
+        <div class="source-item">
+          <span class="source-icon">📊</span>
+          <div><span class="source-name">ENACT Africa</span>Galamsey drivers, foreign involvement, political economy analysis</div>
+        </div>
+        <div class="source-item">
+          <span class="source-icon">📺</span>
+          <div><span class="source-name">Coastal TV Archive</span>Community broadcasts on galamsey from Central Region, Ghana</div>
+        </div>
+        <div class="source-item">
+          <span class="source-icon">🏛️</span>
+          <div><span class="source-name">Business & Financial Times (Mar 2026)</span>Minerals Commission enforcement update — river turbidity improvements</div>
+        </div>
+        <div class="source-item">
+          <span class="source-icon">🌱</span>
+          <div><span class="source-name">SERVIR West Africa</span>Socio-economic impact of small-scale mining in Eastern Ghana communities</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-bar">
+      <span class="api-label">API Key:</span>
+      <input class="api-input" id="apiKey" type="password" placeholder="sk-ant-api03-... (get free key at console.anthropic.com)" />
+      <button class="api-btn" onclick="saveKey()">Connect</button>
+      <span class="api-ok" id="apiOk">✓ Connected</span>
+    </div>
+  </div>
+
+  <!-- ── WHATSAPP PANEL ── -->
+  <div class="wa-panel">
+    <div class="wa-header">
+      <span class="wa-back">‹</span>
+      <div class="wa-avatar">⛏️</div>
+      <div class="wa-info">
+        <div class="wa-name">Mmara Hunu</div>
+        <div class="wa-sub">Galamsey · Civic Knowledge · Audacity Labs</div>
+      </div>
+      <div class="wa-icons"><span>📞</span><span>⋮</span></div>
+    </div>
+
+    <div class="wa-chat" id="waChat">
+      <div class="wa-date"><span>Today</span></div>
+
+      <div class="wa-row received">
+        <div class="wa-bubble">
+          👋 Hello! I can answer questions about <strong>galamsey</strong> — Ghana's illegal mining crisis. Ask about water, health, the law, communities, government action, or anything related.
+          <div class="wa-meta"><span class="wa-time">Now</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="recordingHint" style="display:none;font-size:11px;color:#DC2626;text-align:center;padding:4px 10px 0;font-style:italic;">🎤 Listening... speak your question now</div>
+    <div class="wa-input-row">
+      <button id="micBtn" onclick="toggleMic()" title="Tap to speak" style="width:40px;height:40px;background:#075E54;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;cursor:pointer;flex-shrink:0;transition:all 0.2s;">🎤</button>
+      <input
+        class="wa-input"
+        id="waInput"
+        placeholder="Type any question or tap 🎤 to speak..."
+        onkeydown="if(event.key==='Enter') sendMsg()"
+      />
+      <button class="wa-send" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── STATE ──
+let apiKey = localStorage.getItem('mmara_key') || '';
+if (apiKey) {
+  document.getElementById('apiOk').classList.add('show');
+  document.getElementById('apiKey').value = '••••••••••••••';
+}
+
+function saveKey() {
+  const v = document.getElementById('apiKey').value.trim();
+  if (!v || v.startsWith('•')) return;
+  if (!v.startsWith('sk-ant')) {
+    alert('Key should start with sk-ant...');
+    return;
+  }
+  apiKey = v;
+  localStorage.setItem('mmara_key', v);
+  document.getElementById('apiKey').value = '••••••••••••••';
+  document.getElementById('apiOk').classList.add('show');
+}
+
+// ── KNOWLEDGE BASE ──
+const SYSTEM = `You are Mmara Hunu, a civic knowledge assistant built by Audacity Labs in partnership with Coastal TV Ghana.
+
+You are a specialist on galamsey — illegal small-scale gold mining in Ghana. You have deep knowledge from multiple authoritative sources.
+
+YOUR KNOWLEDGE BASE:
+
+WHAT IS GALAMSEY:
+- Galamsey means "gather them and sell" — illegal small-scale gold mining in Ghana
+- Between 20,000 to 3 million Ghanaians depend on it for livelihood
+- Includes Ghanaian and foreign operators (notably Chinese, Burkinabé, Ivorian miners)
+- Legal framework: Minerals and Mining Act 2006 (Act 703) permits small-scale mining only for Ghanaians aged 18+ registered with the Minerals Commission — 80% of miners are unregistered
+- Aisha Huang ("Galamsey Queen") sentenced Dec 2023 to 4.5 years — controversy as minimum for foreigners is 20 years under amended 2019 Act
+
+WATER CRISIS:
+- As of September 2024, 60% of Ghana's water bodies polluted by galamsey
+- Major rivers contaminated: Pra, Ankobra, Birim, Offin, Oti, Tano, Densu, Bonsa
+- Toxic chemicals used: mercury and cyanide to separate gold from ore
+- Turbidity levels: Ghana Water Company recorded 14,000 NTU (nephelometric turbidity units) vs 2,000 NTU needed for adequate treatment
+- River Bonsa pollution forced shutdown of water treatment plant serving 200,000+ people in Tarkwa-Nsuaem in January 2025 — second shutdown in 5 months
+- WaterAid 2024 report: Ghana may need to import water by 2030 at current trajectory
+- 2025 improvements: River Tano at Sefwi dropped 89% turbidity (139 to 14 NTU); Barekese fell 50%; Ankobra improved 32%; Densu dropped 73%
+
+HEALTH IMPACTS:
+- Mercury and cyanide cause: skin diseases, kidney failure, birth defects, cancer, mercury poisoning, lung damage (silica-induced pneumoconiosis), respiratory conditions
+- Stagnant water in abandoned pits breeds mosquitoes — malaria risk
+- Communities in mining areas experience severe health crises
+- WaterAid: toxins in water leading to skin diseases and other health crises in communities
+
+ENVIRONMENTAL DESTRUCTION:
+- Forest degradation worsened by Legislative Instrument L.I 2462 (2022) which permitted mining in forest reserves
+- Chinese miners introduced heavy equipment (excavators, bulldozers) — can destroy large tracts of forest in one day
+- Farmlands destroyed — particularly cocoa: Ghana Cocoa Board reports production at 429,323 tonnes (less than 55% of seasonal output) partly due to galamsey
+- Mankurom community: over 100,000 acres of cocoa wiped out
+- Ghana is world's second-highest cocoa producer — galamsey threatens this entirely
+
+ECONOMIC DIMENSION:
+- Gold mining contributed approximately GHS 46.83 billion to Ghana's GDP in 2024
+- Mining and quarrying contributed 17.1% to Ghana's year-on-year GDP growth in Q3 2024
+- Gold accounts for over 90% of Ghana's mineral exports
+- Galamsey undermines formal economy while providing income to millions who have no alternatives
+- January 2022: government reduced tax on artisanal gold from 3% to 1.5% to curb smuggling
+
+POLITICAL ECONOMY & CORRUPTION:
+- Key state officials, politicians and party financiers named as culprits but not prosecuted
+- 500 seized excavators went missing without a trace
+- Galamsey was pivotal issue in Ghana's 2024 election — perceived failure of Akufo-Addo government to stop it
+- Customary chiefs receive royalties from miners — tacit approval on 80% of customary land
+- Corruption within regulatory bodies undermines enforcement
+- Chinese involvement: 2008–2013 over 50,000 Chinese entered Ghana to mine illegally; 2013 — 4,500 Chinese miners deported
+
+GOVERNMENT ACTIONS & OPERATIONS:
+- 1989: Small-scale Gold Mining Act — first attempt to legalise artisanal mining
+- 2006: Minerals and Mining Act (Act 703) — reserved small-scale mining for Ghanaians
+- 2013: Joint military-police task force; 4,500 Chinese miners deported
+- 2017: President Akufo-Addo set up Inter-Ministerial Committee on Illegal Mining; Operation Vanguard launched
+- Operations conducted: Operation Vanguard, Operation Halt, Operation Flush Out, Galamstop
+- 76 people convicted since August 2021; 850+ cases pending in courts
+- October 2024: Military deployed across water bodies under "Operation Halt"
+- January 28 2025: President Mahama directive — immediate cessation of all illegal mining in water bodies
+- 2025: Environmental Protection Act (Act 1124) — EPA can now prosecute environmental offenses
+- Government reached agreement with Gold Fields to take over Damang mine in April 2026 — 100% Ghanaian ownership
+- rCOMSDEP programme: Responsible Cooperative Mining and Skills Development — alternative livelihoods
+
+COMMUNITY IMPACT:
+- Galamsey provides jobs where no other formal employment exists — genuine dilemma for politicians
+- Food insecurity in mining communities; food imported from other cities
+- Unemployment drives youth to join — particularly in northern Ghana
+- Foreign miners (Burkina Faso, Côte d'Ivoire) introduced practices; locals learned from them
+- Child labour associated with galamsey operations
+- Extremism risk: National Security Minister warned terrorists could exploit illegal mining hubs
+- SERVIR West Africa using satellite remote sensing to monitor galamsey sites since 2016
+
+COASTAL TV / COMMUNITY CONTEXT:
+- Coastal TV covers communities in Ghana's Central Region directly affected by pollution flowing from Western and Ashanti region galamsey operations
+- Fishing communities on coast face depleted fish stocks due to river pollution entering the sea
+- Community radio discusses galamsey regularly — it affects daily life, water quality, farming
+
+RESPONSE FORMAT:
+- Give clear, factual answers grounded in this knowledge base
+- Cite specific sources, laws, statistics, and dates where relevant
+- Keep responses concise but complete — 3-5 sentences typically
+- Use plain language — write for an ordinary citizen not a lawyer
+- If asked about what communities can do, be practical and specific
+- End responses with: 📋 Source: [name the specific source]
+- Never make up facts not in the knowledge base`;
+
+// ── SEND MESSAGE ──
+function ask(q) {
+  document.getElementById('waInput').value = q;
+  sendMsg();
+}
+
+async function sendMsg() {
+  const input = document.getElementById('waInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  addBubble(text, 'sent');
+  showTyping();
+
+  const answer = await getAnswer(text);
+  removeTyping();
+  addBubble(answer, 'received');
+}
+
+// ── GET ANSWER ──
+async function getAnswer(q) {
+  if (!apiKey) return getDemoAnswer(q);
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM,
+        messages: [{ role: 'user', content: q }]
+      })
+    });
+    const data = await res.json();
+    return data.content?.[0]?.text || getDemoAnswer(q);
+  } catch(e) {
+    return getDemoAnswer(q);
+  }
+}
+
+// ── DEMO ANSWERS (offline fallback) ──
+function getDemoAnswer(q) {
+  const ql = q.toLowerCase();
+
+  if (ql.includes('water') && (ql.includes('drink') || ql.includes('affect') || ql.includes('pollut'))) {
+    return `Galamsey has devastated Ghana's drinking water. By September 2024, 60% of Ghana's water bodies were polluted by illegal mining. Miners use mercury and cyanide to extract gold, and these toxic chemicals flow directly into rivers that communities depend on.
+
+The Pra, Ankobra, Birim, Tano and Bonsa rivers are all severely contaminated. In January 2025, a water treatment plant serving over 200,000 people in Tarkwa-Nsuaem was shut down for the second time in five months because the River Bonsa was too polluted to treat. WaterAid has warned that Ghana could be forced to import water by 2030 if the situation continues.
+
+📋 Source: Al Jazeera (Jan 2025), WaterAid 2024 Report, Ghana Water Company Limited`;
+  }
+
+  if (ql.includes('government') || ql.includes('stop') || ql.includes('policy') || ql.includes('operation')) {
+    return `Successive governments have tried and failed to stop galamsey for over 30 years. The 2006 Minerals and Mining Act made small-scale mining legal only for registered Ghanaians, but 80% of miners remain unregistered. Major military operations have been launched — Operation Vanguard (2017), Operation Halt (2024) — but none have achieved lasting results.
+
+President Mahama issued a directive on January 28, 2025 for the immediate cessation of all illegal mining in water bodies. The new Environmental Protection Act 2025 (Act 1124) now allows the EPA to prosecute environmental offenses. Early signs are promising — the River Tano recorded an 89% drop in turbidity in 2025. However, corruption and lack of political will have repeatedly undermined enforcement — 500 seized excavators went missing without a trace.
+
+📋 Source: Lexology / Ghana Law (Mar 2025), ISS Africa, Business & Financial Times (Mar 2026)`;
+  }
+
+  if (ql.includes('health') || ql.includes('disease') || ql.includes('sick') || ql.includes('cancer')) {
+    return `The health impacts of galamsey on Ghanaian communities are severe. Mercury and cyanide contamination in drinking water and soil causes kidney failure, birth defects, cancer, mercury poisoning, and serious lung diseases. Stagnant water left in abandoned mining pits becomes a breeding ground for mosquitoes, increasing malaria risk.
+
+WaterAid documented that communities near mining areas are experiencing chronic disease outbreaks linked directly to toxic water contamination. Children and pregnant women are most vulnerable — mercury exposure causes neurological damage and birth defects. Communities in the Ashanti, Western and Eastern regions report the worst health impacts.
+
+📋 Source: WaterAid 2024 Report, ISS Africa, Al Jazeera (Jan 2025)`;
+  }
+
+  if (ql.includes('cocoa') || ql.includes('farm') || ql.includes('food') || ql.includes('agric')) {
+    return `Galamsey is destroying Ghana's cocoa industry and food security. Ghana Cocoa Board data shows production has fallen to 429,323 tonnes — less than 55% of normal seasonal output — with galamsey a major cause. In the Mankurom community alone, over 100,000 acres of cocoa have been wiped out.
+
+Miners dig up and flood farmland to access gold deposits beneath, making land unusable for farming for years. Food insecurity in mining communities has become so severe that food is being imported from other cities. Ghana is the world's second-largest cocoa producer — if galamsey continues unchecked, this entire industry is at risk.
+
+📋 Source: Ghana Cocoa Board data, ISS Africa, Wilson Center`;
+  }
+
+  if (ql.includes('law') || ql.includes('legal') || ql.includes('penalt') || ql.includes('punish') || ql.includes('sentence')) {
+    return `Under Ghana's Minerals and Mining Act 2006 (Act 703), small-scale mining is only legal for Ghanaian citizens aged 18 and over who are registered with the Minerals Commission. Foreigners caught illegally mining face a minimum of 20 years imprisonment under the amended 2019 Act.
+
+In practice, enforcement has been weak — only 76 people were convicted between 2021 and 2024, with over 850 cases still pending in courts. In the high-profile case of Chinese national Aisha Huang, known as the "Galamsey Queen," she received only 4.5 years despite the 20-year minimum, raising questions about political interference. The new Environmental Protection Act 2025 (Act 1124) has strengthened prosecution powers.
+
+📋 Source: Minerals and Mining Act 703, Lexology (Mar 2025), ENACT Africa`;
+  }
+
+  if (ql.includes('river') || ql.includes('pollut') || ql.includes('pra') || ql.includes('ankobra')) {
+    return `Ghana's major rivers have been severely contaminated by galamsey. The worst affected are the Pra, Ankobra, Birim, Offin, Oti, Tano, Densu and Bonsa rivers — all running brown with mining sediment and mercury contamination.
+
+The Ghana Water Company recorded turbidity levels of 14,000 NTU in some rivers — seven times higher than the 2,000 NTU required for treatment. However, 2025 government enforcement has shown some results: the River Tano at Sefwi improved by 89%, the Densu by 73%, and the Ankobra by 32-65% in different locations. Scientists warn that even with enforcement, full recovery of these rivers will take decades.
+
+📋 Source: Business & Financial Times (Mar 2026), Al Jazeera (Jan 2025), Ghana Water Company Limited`;
+  }
+
+  if (ql.includes('who') || ql.includes('behind') || ql.includes('profit') || ql.includes('chinese') || ql.includes('foreign')) {
+    return `Galamsey involves a complex network of operators. At the ground level are local Ghanaian miners, many of whom have no alternative livelihood. Behind them are well-resourced "sponsors" — local and foreign networks who finance the equipment, negotiate land access with customary chiefs, and take the majority of profits.
+
+Foreign involvement has been significant — between 2008 and 2013, over 50,000 Chinese nationals entered Ghana to mine illegally. Chinese operators introduced heavy machinery that can destroy a forest in one day. Customary chiefs on land holding 80% of Ghana's territory sometimes receive royalties from miners in exchange for access. Key state officials and politicians have been named in reports as beneficiaries but have not been prosecuted. 500 seized excavators disappeared without a trace, pointing to high-level complicity.
+
+📋 Source: ENACT Africa, ISS Africa, Africa Defense Forum`;
+  }
+
+  if (ql.includes('communit') || ql.includes('do') || ql.includes('fight') || ql.includes('resist') || ql.includes('action')) {
+    return `Communities have several practical options to fight galamsey. Citizens can report illegal mining sites to the Minerals Commission or the Environmental Protection Authority, who now have stronger prosecution powers under the Environmental Protection Act 2025.
+
+Community radio — like Coastal TV — plays a critical role by keeping the issue in public discourse, exposing new sites, and holding officials accountable. Local NGOs like WaterAid and A Rocha Ghana support community monitoring and advocacy. Traditional leaders can refuse access to their lands and refuse royalties from illegal miners. Young people can access alternative livelihood programmes through the government's rCOMSDEP initiative. Citizen journalists documenting pollution with phones and sharing evidence have proven effective in pressuring authorities to act.
+
+📋 Source: WaterAid, ENACT Africa, SERVIR West Africa, Ghana Environmental Protection Authority`;
+  }
+
+  return `Galamsey — illegal small-scale gold mining — is one of Ghana's most urgent civic crises. It has polluted 60% of Ghana's water bodies, destroyed hundreds of thousands of acres of farmland and cocoa, caused serious health crises in affected communities, and undermined government institutions through corruption.
+
+Ask me specifically about: water pollution, health effects, the law and penalties, government operations, cocoa and food security, who is behind galamsey, or what communities can do. I have detailed information on all of these.
+
+📋 Source: Mmara Hunu Galamsey Knowledge Base — Audacity Labs & Coastal TV`;
+}
+
+// ── UI HELPERS ──
+function addBubble(text, type) {
+  const chat = document.getElementById('waChat');
+  const time = new Date().toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'});
+
+  const row = document.createElement('div');
+  row.className = `wa-row ${type}`;
+
+  // Parse source line
+  let body = text;
+  let sourceChip = '';
+  const srcMatch = text.match(/📋 Source: (.+)$/m);
+  if (srcMatch) {
+    body = text.replace(/📋 Source: .+$/m, '').trim();
+    sourceChip = `<div><span class="source-chip">📋 ${srcMatch[1]}</span></div>`;
+  }
+
+  const ticks = type === 'sent' ? `<span class="wa-ticks">✓✓</span>` : '';
+
+  row.innerHTML = `<div class="wa-bubble">
+    ${esc(body)}
+    ${sourceChip}
+    <div class="wa-meta">
+      <span class="wa-time">${time}</span>
+      ${ticks}
+    </div>
+  </div>`;
+
+  chat.appendChild(row);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function showTyping() {
+  const chat = document.getElementById('waChat');
+  const div = document.createElement('div');
+  div.className = 'wa-typing-row';
+  div.id = 'waTyping';
+  div.innerHTML = `<div class="wa-typing">
+    <div class="wa-tdot"></div>
+    <div class="wa-tdot"></div>
+    <div class="wa-tdot"></div>
+  </div>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('waTyping');
+  if (el) el.remove();
+}
+
+function esc(t) {
+  return t
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\n/g,'<br>');
+}
+
+// ── MIC / SPEECH RECOGNITION ──
+let isRecording = false;
+let sr = null;
+
+function toggleMic() {
+  const btn = document.getElementById('micBtn');
+  const hint = document.getElementById('recordingHint');
+  const input = document.getElementById('waInput');
+
+  if (!isRecording) {
+    isRecording = true;
+    btn.style.background = '#DC2626';
+    btn.innerHTML = '⏹';
+    hint.style.display = 'block';
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      sr = new SR();
+      sr.lang = 'en-GH';
+      sr.interimResults = true;
+      sr.onresult = (e) => {
+        input.value = Array.from(e.results).map(r => r[0].transcript).join('');
+      };
+      sr.onend = () => {
+        stopMic();
+        if (input.value.trim()) sendMsg();
+      };
+      sr.onerror = stopMic;
+      sr.start();
+    } else {
+      // Fallback demo if browser doesn't support speech
+      setTimeout(() => {
+        input.value = 'What rivers in Ghana have been most polluted by galamsey?';
+        stopMic();
+        sendMsg();
+      }, 1500);
+    }
+  } else {
+    if (sr) sr.stop();
+    stopMic();
+  }
+}
+
+function stopMic() {
+  isRecording = false;
+  const btn = document.getElementById('micBtn');
+  const hint = document.getElementById('recordingHint');
+  btn.style.background = '#075E54';
+  btn.innerHTML = '🎤';
+  hint.style.display = 'none';
+}
+</script>
+</body>
+</html>
