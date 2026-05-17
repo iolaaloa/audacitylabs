@@ -742,74 +742,38 @@ function getDemoAnswer(q) {
   const ql = q.toLowerCase();
 
   if (ql.includes('water') && (ql.includes('drink') || ql.includes('affect') || ql.includes('pollut'))) {
-    return `Galamsey has devastated Ghana's drinking water. By September 2024, 60% of Ghana's water bodies were polluted by illegal mining. Miners use mercury and cyanide to extract gold, and these toxic chemicals flow directly into rivers that communities depend on.
-
-The Pra, Ankobra, Birim, Tano and Bonsa rivers are all severely contaminated. In January 2025, a water treatment plant serving over 200,000 people in Tarkwa-Nsuaem was shut down for the second time in five months because the River Bonsa was too polluted to treat. WaterAid has warned that Ghana could be forced to import water by 2030 if the situation continues.
-
-📋 Source: Al Jazeera (Jan 2025), WaterAid 2024 Report, Ghana Water Company Limited`;
+    return `Galamsey has devastated Ghana's drinking water. By September 2024, 60% of Ghana's water bodies were polluted by illegal mining. Miners use mercury and cyanide to extract gold, and these toxic chemicals flow directly into rivers that communities depend on.\n\nThe Pra, Ankobra, Birim, Tano and Bonsa rivers are all severely contaminated. In January 2025, a water treatment plant serving over 200,000 people in Tarkwa-Nsuaem was shut down for the second time in five months because the River Bonsa was too polluted to treat. WaterAid has warned that Ghana could be forced to import water by 2030 if the situation continues.\n\n📋 Source: Al Jazeera (Jan 2025), WaterAid 2024 Report, Ghana Water Company Limited`;
   }
 
   if (ql.includes('government') || ql.includes('stop') || ql.includes('policy') || ql.includes('operation')) {
-    return `Successive governments have tried and failed to stop galamsey for over 30 years. The 2006 Minerals and Mining Act made small-scale mining legal only for registered Ghanaians, but 80% of miners remain unregistered. Major military operations have been launched — Operation Vanguard (2017), Operation Halt (2024) — but none have achieved lasting results.
-
-President Mahama issued a directive on January 28, 2025 for the immediate cessation of all illegal mining in water bodies. The new Environmental Protection Act 2025 (Act 1124) now allows the EPA to prosecute environmental offenses. Early signs are promising — the River Tano recorded an 89% drop in turbidity in 2025. However, corruption and lack of political will have repeatedly undermined enforcement — 500 seized excavators went missing without a trace.
-
-📋 Source: Lexology / Ghana Law (Mar 2025), ISS Africa, Business & Financial Times (Mar 2026)`;
+    return `Successive governments have tried and failed to stop galamsey for over 30 years. The 2006 Minerals and Mining Act made small-scale mining legal only for registered Ghanaians, but 80% of miners remain unregistered. Major military operations have been launched — Operation Vanguard (2017), Operation Halt (2024) — but none have achieved lasting results.\n\nPresident Mahama issued a directive on January 28, 2025 for the immediate cessation of all illegal mining in water bodies. The new Environmental Protection Act 2025 (Act 1124) now allows the EPA to prosecute environmental offenses. Early signs are promising — the River Tano recorded an 89% drop in turbidity in 2025. However, corruption and lack of political will have repeatedly undermined enforcement — 500 seized excavators went missing without a trace.\n\n📋 Source: Lexology / Ghana Law (Mar 2025), ISS Africa, Business & Financial Times (Mar 2026)`;
   }
 
   if (ql.includes('health') || ql.includes('disease') || ql.includes('sick') || ql.includes('cancer')) {
-    return `The health impacts of galamsey on Ghanaian communities are severe. Mercury and cyanide contamination in drinking water and soil causes kidney failure, birth defects, cancer, mercury poisoning, and serious lung diseases. Stagnant water left in abandoned mining pits becomes a breeding ground for mosquitoes, increasing malaria risk.
-
-WaterAid documented that communities near mining areas are experiencing chronic disease outbreaks linked directly to toxic water contamination. Children and pregnant women are most vulnerable — mercury exposure causes neurological damage and birth defects. Communities in the Ashanti, Western and Eastern regions report the worst health impacts.
-
-📋 Source: WaterAid 2024 Report, ISS Africa, Al Jazeera (Jan 2025)`;
+    return `The health impacts of galamsey on Ghanaian communities are severe. Mercury and cyanide contamination in drinking water and soil causes kidney failure, birth defects, cancer, mercury poisoning, and serious lung diseases. Stagnant water left in abandoned mining pits becomes a breeding ground for mosquitoes, increasing malaria risk.\n\nWaterAid documented that communities near mining areas are experiencing chronic disease outbreaks linked directly to toxic water contamination. Children and pregnant women are most vulnerable — mercury exposure causes neurological damage and birth defects. Communities in the Ashanti, Western and Eastern regions report the worst health impacts.\n\n📋 Source: WaterAid 2024 Report, ISS Africa, Al Jazeera (Jan 2025)`;
   }
 
   if (ql.includes('cocoa') || ql.includes('farm') || ql.includes('food') || ql.includes('agric')) {
-    return `Galamsey is destroying Ghana's cocoa industry and food security. Ghana Cocoa Board data shows production has fallen to 429,323 tonnes — less than 55% of normal seasonal output — with galamsey a major cause. In the Mankurom community alone, over 100,000 acres of cocoa have been wiped out.
-
-Miners dig up and flood farmland to access gold deposits beneath, making land unusable for farming for years. Food insecurity in mining communities has become so severe that food is being imported from other cities. Ghana is the world's second-largest cocoa producer — if galamsey continues unchecked, this entire industry is at risk.
-
-📋 Source: Ghana Cocoa Board data, ISS Africa, Wilson Center`;
+    return `Galamsey is destroying Ghana's cocoa industry and food security. Ghana Cocoa Board data shows production has fallen to 429,323 tonnes — less than 55% of normal seasonal output — with galamsey a major cause. In the Mankurom community alone, over 100,000 acres of cocoa have been wiped out.\n\nMiners dig up and flood farmland to access gold deposits beneath, making land unusable for farming for years. Food insecurity in mining communities has become so severe that food is being imported from other cities. Ghana is the world's second-largest cocoa producer — if galamsey continues unchecked, this entire industry is at risk.\n\n📋 Source: Ghana Cocoa Board data, ISS Africa, Wilson Center`;
   }
 
   if (ql.includes('law') || ql.includes('legal') || ql.includes('penalt') || ql.includes('punish') || ql.includes('sentence')) {
-    return `Under Ghana's Minerals and Mining Act 2006 (Act 703), small-scale mining is only legal for Ghanaian citizens aged 18 and over who are registered with the Minerals Commission. Foreigners caught illegally mining face a minimum of 20 years imprisonment under the amended 2019 Act.
-
-In practice, enforcement has been weak — only 76 people were convicted between 2021 and 2024, with over 850 cases still pending in courts. In the high-profile case of Chinese national Aisha Huang, known as the "Galamsey Queen," she received only 4.5 years despite the 20-year minimum, raising questions about political interference. The new Environmental Protection Act 2025 (Act 1124) has strengthened prosecution powers.
-
-📋 Source: Minerals and Mining Act 703, Lexology (Mar 2025), ENACT Africa`;
+    return `Under Ghana's Minerals and Mining Act 2006 (Act 703), small-scale mining is only legal for Ghanaian citizens aged 18 and over who are registered with the Minerals Commission. Foreigners caught illegally mining face a minimum of 20 years imprisonment under the amended 2019 Act.\n\nIn practice, enforcement has been weak — only 76 people were convicted between 2021 and 2024, with over 850 cases still pending in courts. In the high-profile case of Chinese national Aisha Huang, known as the "Galamsey Queen," she received only 4.5 years despite the 20-year minimum, raising questions about political interference. The new Environmental Protection Act 2025 (Act 1124) has strengthened prosecution powers.\n\n📋 Source: Minerals and Mining Act 703, Lexology (Mar 2025), ENACT Africa`;
   }
 
   if (ql.includes('river') || ql.includes('pollut') || ql.includes('pra') || ql.includes('ankobra')) {
-    return `Ghana's major rivers have been severely contaminated by galamsey. The worst affected are the Pra, Ankobra, Birim, Offin, Oti, Tano, Densu and Bonsa rivers — all running brown with mining sediment and mercury contamination.
-
-The Ghana Water Company recorded turbidity levels of 14,000 NTU in some rivers — seven times higher than the 2,000 NTU required for treatment. However, 2025 government enforcement has shown some results: the River Tano at Sefwi improved by 89%, the Densu by 73%, and the Ankobra by 32-65% in different locations. Scientists warn that even with enforcement, full recovery of these rivers will take decades.
-
-📋 Source: Business & Financial Times (Mar 2026), Al Jazeera (Jan 2025), Ghana Water Company Limited`;
+    return `Ghana's major rivers have been severely contaminated by galamsey. The worst affected are the Pra, Ankobra, Birim, Offin, Oti, Tano, Densu and Bonsa rivers — all running brown with mining sediment and mercury contamination.\n\nThe Ghana Water Company recorded turbidity levels of 14,000 NTU in some rivers — seven times higher than the 2,000 NTU required for treatment. However, 2025 government enforcement has shown some results: the River Tano at Sefwi improved by 89%, the Densu by 73%, and the Ankobra by 32-65% in different locations. Scientists warn that even with enforcement, full recovery of these rivers will take decades.\n\n📋 Source: Business & Financial Times (Mar 2026), Al Jazeera (Jan 2025), Ghana Water Company Limited`;
   }
 
   if (ql.includes('who') || ql.includes('behind') || ql.includes('profit') || ql.includes('chinese') || ql.includes('foreign')) {
-    return `Galamsey involves a complex network of operators. At the ground level are local Ghanaian miners, many of whom have no alternative livelihood. Behind them are well-resourced "sponsors" — local and foreign networks who finance the equipment, negotiate land access with customary chiefs, and take the majority of profits.
-
-Foreign involvement has been significant — between 2008 and 2013, over 50,000 Chinese nationals entered Ghana to mine illegally. Chinese operators introduced heavy machinery that can destroy a forest in one day. Customary chiefs on land holding 80% of Ghana's territory sometimes receive royalties from miners in exchange for access. Key state officials and politicians have been named in reports as beneficiaries but have not been prosecuted. 500 seized excavators disappeared without a trace, pointing to high-level complicity.
-
-📋 Source: ENACT Africa, ISS Africa, Africa Defense Forum`;
+    return `Galamsey involves a complex network of operators. At the ground level are local Ghanaian miners, many of whom have no alternative livelihood. Behind them are well-resourced "sponsors" — local and foreign networks who finance the equipment, negotiate land access with customary chiefs, and take the majority of profits.\n\nForeign involvement has been significant — between 2008 and 2013, over 50,000 Chinese nationals entered Ghana to mine illegally. Chinese operators introduced heavy machinery that can destroy a forest in one day. Customary chiefs on land holding 80% of Ghana's territory sometimes receive royalties from miners in exchange for access. Key state officials and politicians have been named in reports as beneficiaries but have not been prosecuted. 500 seized excavators disappeared without a trace, pointing to high-level complicity.\n\n📋 Source: ENACT Africa, ISS Africa, Africa Defense Forum`;
   }
 
   if (ql.includes('communit') || ql.includes('do') || ql.includes('fight') || ql.includes('resist') || ql.includes('action')) {
-    return `Communities have several practical options to fight galamsey. Citizens can report illegal mining sites to the Minerals Commission or the Environmental Protection Authority, who now have stronger prosecution powers under the Environmental Protection Act 2025.
-
-Community radio — like Coastal TV — plays a critical role by keeping the issue in public discourse, exposing new sites, and holding officials accountable. Local NGOs like WaterAid and A Rocha Ghana support community monitoring and advocacy. Traditional leaders can refuse access to their lands and refuse royalties from illegal miners. Young people can access alternative livelihood programmes through the government's rCOMSDEP initiative. Citizen journalists documenting pollution with phones and sharing evidence have proven effective in pressuring authorities to act.
-
-📋 Source: WaterAid, ENACT Africa, SERVIR West Africa, Ghana Environmental Protection Authority`;
+    return `Communities have several practical options to fight galamsey. Citizens can report illegal mining sites to the Minerals Commission or the Environmental Protection Authority, who now have stronger prosecution powers under the Environmental Protection Act 2025.\n\nCommunity radio — like Coastal TV — plays a critical role by keeping the issue in public discourse, exposing new sites, and holding officials accountable. Local NGOs like WaterAid and A Rocha Ghana support community monitoring and advocacy. Traditional leaders can refuse access to their lands and refuse royalties from illegal miners. Young people can access alternative livelihood programmes through the government's rCOMSDEP initiative. Citizen journalists documenting pollution with phones and sharing evidence have proven effective in pressuring authorities to act.\n\n📋 Source: WaterAid, ENACT Africa, SERVIR West Africa, Ghana Environmental Protection Authority`;
   }
 
-  return `Galamsey — illegal small-scale gold mining — is one of Ghana's most urgent civic crises. It has polluted 60% of Ghana's water bodies, destroyed hundreds of thousands of acres of farmland and cocoa, caused serious health crises in affected communities, and undermined government institutions through corruption.
-
-Ask me specifically about: water pollution, health effects, the law and penalties, government operations, cocoa and food security, who is behind galamsey, or what communities can do. I have detailed information on all of these.
-
-📋 Source: Mmara Hunu Galamsey Knowledge Base — Audacity Labs & Coastal TV`;
+  return `Galamsey — illegal small-scale gold mining — is one of Ghana's most urgent civic crises. It has polluted 60% of Ghana's water bodies, destroyed hundreds of thousands of acres of farmland and cocoa, caused serious health crises in affected communities, and undermined government institutions through corruption.\n\nAsk me specifically about: water pollution, health effects, the law and penalties, government operations, cocoa and food security, who is behind galamsey, or what communities can do. I have detailed information on all of these.\n\n📋 Source: Mmara Hunu Galamsey Knowledge Base — Audacity Labs & Coastal TV`;
 }
 
 // ── UI HELPERS ──
