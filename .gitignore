@@ -1,0 +1,22 @@
+*.mp4
+hold/
+
+# Dependencies
+node_modules/
+.yarn/cache
+
+# Build output
+.next/
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+backend/.env
+
+# Misc
+.DS_Store
+*.log
+
+venv/
