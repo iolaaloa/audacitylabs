@@ -16,22 +16,21 @@ export interface Message {
 type PlayState = 'idle' | 'loading' | 'playing';
 
 export function ChatMessage({ msg }: { msg: Message }) {
-  const [showEnglish, setShowEnglish] = useState(false);
   const [playState, setPlayState] = useState<PlayState>('idle');
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   if (msg.role === 'user') {
     return (
       <div className="flex justify-end mb-3">
-        <div className="bg-gray-200 text-gray-900 rounded-2xl rounded-tr-none px-4 py-2.5 max-w-[80%] text-sm">
+        <div className="bg-gray-200 text-gray-900 rounded px-4 py-2.5 max-w-[80%] text-sm">
           {msg.text}
         </div>
       </div>
     );
   }
 
-  const displayText = showEnglish && msg.englishText ? msg.englishText : msg.text;
-  const language = msg.language || 'tw';
+  const displayText = msg.text;
+  const language = 'tw';
 
   async function handleListen() {
     if (playState === 'playing') {
@@ -92,15 +91,6 @@ export function ChatMessage({ msg }: { msg: Message }) {
             )}
             {playState === 'playing' ? '⏹ Stop' : playState === 'loading' ? 'Loading…' : '🔊 Listen'}
           </button>
-
-          {msg.englishText && (
-            <button
-              onClick={() => setShowEnglish((v) => !v)}
-              className="text-xs text-ghana-green hover:underline font-medium"
-            >
-              {showEnglish ? 'Show in Twi' : 'Show in English'}
-            </button>
-          )}
 
           {msg.urgency === 'amber' && (
             <a

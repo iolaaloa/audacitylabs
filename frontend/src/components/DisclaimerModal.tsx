@@ -19,20 +19,17 @@ export function DisclaimerModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6">
-        <div className="flex items-center gap-3 mb-4">
-          <span className="text-3xl">🏥</span>
-          <h2 className="text-lg font-bold text-gray-900">VoiceAid Ghana</h2>
-        </div>
+      <div className="bg-white rounded max-w-md w-full p-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">VoiceAid Ghana</h2>
 
         <div className="space-y-3 text-sm text-gray-700">
           <p>
-            <strong>EN:</strong> VoiceAid Ghana is a demonstration tool. It does not replace
+            VoiceAid Ghana is a demonstration tool. It does not replace
             professional medical advice. Always seek care from a qualified health worker for
             serious symptoms.
           </p>
           <p className="text-gray-600 italic">
-            <strong>TW:</strong> VoiceAid Ghana yɛ demo nhyehyɛe. Ɛnyɛ n'ananmu ama
+            VoiceAid Ghana yɛ demo nhyehyɛe. Ɛnyɛ n'ananmu ama
             onyansafoɔ adwuma yɛ. Hwehwɛ mmoa fi onyansafoɔ a wapɛ sɛ ɔboa wo wɔ yare a
             ɛhia mmoa ntɛm hɔ.
           </p>
@@ -40,9 +37,9 @@ export function DisclaimerModal() {
 
         <button
           onClick={dismiss}
-          className="mt-6 w-full bg-ghana-green hover:bg-green-800 text-white font-semibold py-3 rounded-xl transition-colors"
+          className="mt-6 w-full bg-ghana-green hover:bg-green-800 text-white font-semibold py-3 rounded transition-colors"
         >
-          I understand / Mehu aseɛ
+          I understand
         </button>
       </div>
     </div>

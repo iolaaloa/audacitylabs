@@ -113,7 +113,7 @@ export default function Home() {
     return (
       <>
         <DisclaimerModal />
-        <div className="flex h-screen bg-[#E8F0E9] overflow-hidden">
+        <div className="flex h-screen bg-gray-100 overflow-hidden">
           {/* Main chat column */}
           <div className="flex-1 flex flex-col min-w-0">
             {/* Header */}
@@ -177,10 +177,7 @@ export default function Home() {
         <header className="bg-ghana-green text-white px-4 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 shrink-0">
             <div className="w-9 h-9 rounded-full bg-ghana-gold flex items-center justify-center text-ghana-green font-black text-sm">VA</div>
-            <div>
-              <div className="font-bold leading-tight text-sm">VoiceAid Ghana</div>
-              <div className="text-[11px] text-white/70">Mmoa wɔ yare mu</div>
-            </div>
+            <div className="font-bold text-sm">VoiceAid Ghana</div>
           </div>
           {/* Language selector — scrollable on mobile */}
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
@@ -208,40 +205,25 @@ export default function Home() {
         <main className="flex-1 px-4 py-8 max-w-2xl mx-auto w-full">
           {/* Hero */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-black text-ghana-green mb-1">VoiceAid Ghana</h1>
-            <p className="text-gray-500 text-sm">Health guidance for galamsey-affected communities</p>
-            <p className="text-ghana-green/70 text-sm italic mt-0.5">Mmoa a ɛfiri ɔkɔmfo hɔ wɔ galamsey mmusuyɛ</p>
+            <h1 className="text-3xl font-bold text-ghana-green mb-1">VoiceAid Ghana</h1>
+            <p className="text-gray-600 text-sm">Health guidance for galamsey-affected communities</p>
           </div>
 
-          {/* Scenario cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+          {/* Scenario list */}
+          <div className="flex flex-col gap-2 mb-6">
             {SCENARIOS.map((s) => (
               <button
                 key={s.id}
                 onClick={() => startChat(s.prompt)}
-                className={`text-left rounded-2xl border-2 p-4 hover:shadow-md transition-all ${
+                className={`text-left border-l-4 bg-gray-50 hover:bg-gray-100 px-4 py-3 transition-colors ${
                   s.urgency === 'red'
-                    ? 'border-red-200 bg-red-50 hover:border-red-400'
+                    ? 'border-red-500'
                     : s.urgency === 'amber'
-                    ? 'border-amber-200 bg-amber-50 hover:border-amber-400'
-                    : 'border-emerald-200 bg-emerald-50 hover:border-emerald-400'
+                    ? 'border-amber-500'
+                    : 'border-ghana-green'
                 }`}
               >
-                <div className="text-2xl mb-2">{s.emoji}</div>
-                <div className="font-bold text-sm text-gray-900">{s.label}</div>
-                <div className="text-xs text-gray-500 italic">{s.labelTwi}</div>
-                <div className="mt-2 text-xs text-gray-600">{s.description}</div>
-                <div
-                  className={`mt-2 inline-block text-xs font-bold px-2 py-0.5 rounded-full ${
-                    s.urgency === 'red'
-                      ? 'bg-red-100 text-red-700'
-                      : s.urgency === 'amber'
-                      ? 'bg-amber-100 text-amber-700'
-                      : 'bg-emerald-100 text-emerald-700'
-                  }`}
-                >
-                  {s.urgency.toUpperCase()}
-                </div>
+                <div className="font-semibold text-sm text-gray-900">{s.label}</div>
               </button>
             ))}
           </div>
@@ -250,10 +232,9 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-3">
             <button
               onClick={() => startChat()}
-              className="flex-1 bg-ghana-green text-white font-bold py-4 rounded-2xl hover:bg-green-800 transition-colors text-base shadow-lg"
+              className="flex-1 bg-ghana-green text-white font-bold py-4 rounded hover:bg-green-800 transition-colors text-base"
             >
               Start a conversation
-              <span className="block text-sm font-normal text-white/80">Hyɛ aseɛ ka bi</span>
             </button>
 
             {whatsappNumber && (
@@ -261,10 +242,9 @@ export default function Home() {
                 href={`https://wa.me/${whatsappNumber.replace(/\D/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-[#25D366] text-white font-bold py-4 rounded-2xl hover:bg-[#1da851] transition-colors text-base text-center shadow-lg"
+                className="flex-1 bg-[#25D366] text-white font-bold py-4 rounded hover:bg-[#1da851] transition-colors text-base text-center"
               >
-                💬 Chat on WhatsApp
-                <span className="block text-sm font-normal text-white/80">Ka nsɛm wɔ WhatsApp so</span>
+                Chat on WhatsApp
               </a>
             )}
           </div>

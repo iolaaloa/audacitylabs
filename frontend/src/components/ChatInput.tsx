@@ -61,7 +61,7 @@ export function ChatInput({ onSend, onAudioReady, disabled }: ChatInputProps) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKey}
-          placeholder="Kyerɛ yare no... / Describe symptoms..."
+          placeholder="Describe your symptoms..."
           rows={1}
           disabled={disabled || recording}
           className="flex-1 resize-none rounded-2xl border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ghana-green/40 disabled:opacity-50"
